@@ -1,0 +1,323 @@
+
+<h2 class="sr-only">Interactive step-by-step guide to building a retail AI object detection prototype using YOLOv8</h2>
+<style>
+.step-nav { display: flex; gap: 6px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.step-pill { font-size: 12px; padding: 4px 12px; border-radius: 20px; border: 0.5px solid var(--color-border-secondary); cursor: pointer; background: var(--color-background-secondary); color: var(--color-text-secondary); transition: all .15s; }
+.step-pill.active { background: var(--color-background-info); color: var(--color-text-info); border-color: var(--color-border-info); font-weight: 500; }
+.panel { display: none; }
+.panel.active { display: block; }
+.code-block { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 14px 16px; font-family: var(--font-mono); font-size: 12px; color: var(--color-text-primary); overflow-x: auto; white-space: pre; line-height: 1.7; margin: 10px 0 16px; }
+.label { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 10px; display: inline-block; margin-bottom: 8px; }
+.l-install { background: var(--color-background-success); color: var(--color-text-success); }
+.l-code { background: var(--color-background-info); color: var(--color-text-info); }
+.l-note { background: var(--color-background-warning); color: var(--color-text-warning); }
+.l-run { background: var(--color-background-danger); color: var(--color-text-danger); }
+.tip-box { background: var(--color-background-warning); border-left: 3px solid var(--color-border-warning); border-radius: 0; padding: 10px 14px; font-size: 13px; color: var(--color-text-primary); margin: 12px 0; line-height: 1.6; }
+.info-box { background: var(--color-background-info); border-left: 3px solid var(--color-border-info); border-radius: 0; padding: 10px 14px; font-size: 13px; color: var(--color-text-primary); margin: 12px 0; line-height: 1.6; }
+.section-title { font-size: 15px; font-weight: 500; margin: 1.2rem 0 0.5rem; color: var(--color-text-primary); }
+.body-text { font-size: 13px; color: var(--color-text-secondary); line-height: 1.7; margin: 0 0 10px; }
+.dataset-card { border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 14px 16px; margin-bottom: 10px; }
+.ds-name { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+.ds-url { font-size: 12px; color: var(--color-text-info); font-family: var(--font-mono); margin-bottom: 6px; word-break: break-all; }
+.ds-meta { display: flex; gap: 10px; flex-wrap: wrap; }
+.ds-tag { font-size: 11px; padding: 2px 8px; border-radius: 10px; background: var(--color-background-secondary); color: var(--color-text-secondary); }
+.rec-badge { font-size: 11px; padding: 2px 8px; border-radius: 10px; background: var(--color-background-success); color: var(--color-text-success); font-weight: 500; float: right; }
+</style>
+
+<div style="padding: 1rem 0 0;">
+<div class="step-nav">
+  <div class="step-pill active" onclick="show(0)">1. Datasets</div>
+  <div class="step-pill" onclick="show(1)">2. Setup</div>
+  <div class="step-pill" onclick="show(2)">3. Train model</div>
+  <div class="step-pill" onclick="show(3)">4. Run detection</div>
+  <div class="step-pill" onclick="show(4)">5. Demo UI</div>
+  <div class="step-pill" onclick="show(5)">6. Show client</div>
+</div>
+
+<!-- STEP 1: DATASETS -->
+<div class="panel active" id="p0">
+  <p class="body-text">Three datasets, pick one based on your timeline. All are free and YOLO-ready.</p>
+
+  <div class="dataset-card">
+    <span class="rec-badge">Best for prototype</span>
+    <div class="ds-name">SKU-110K — Dense Retail Shelf Detection</div>
+    <div class="ds-url">http://trax-geometry.s3.amazonaws.com/cvpr_challenge/SKU110K_fixed.tar.gz</div>
+    <p class="body-text" style="margin:6px 0">110,000+ labeled product instances on real retail shelves. Bounding boxes for every product. This is the gold standard dataset for exactly this use case.</p>
+    <div class="ds-meta">
+      <span class="ds-tag">~7 GB download</span>
+      <span class="ds-tag">Pre-labeled CSV</span>
+      <span class="ds-tag">Train/val/test split</span>
+      <span class="ds-tag">Real shelf photos</span>
+    </div>
+  </div>
+
+  <div class="dataset-card">
+    <div class="ds-name">Roboflow — Retail Shelf Detection</div>
+    <div class="ds-url">https://universe.roboflow.com/yolov8project-gqyt8/retail-shelf-detection-svdeo</div>
+    <p class="body-text" style="margin:6px 0">Smaller, faster to download. Already exported in YOLO format — no conversion needed. Great if you want to train in 1 day.</p>
+    <div class="ds-meta">
+      <span class="ds-tag">~500 MB</span>
+      <span class="ds-tag">YOLO format ready</span>
+      <span class="ds-tag">Free account needed</span>
+    </div>
+  </div>
+
+  <div class="dataset-card">
+    <div class="ds-name">HuggingFace — Pre-trained shelf model</div>
+    <div class="ds-url">https://huggingface.co/foduucom/product-detection-in-shelf-yolov8</div>
+    <p class="body-text" style="margin:6px 0">Skip training entirely — use this pre-trained YOLOv8 model. Best option if you just need a demo running today. Fine-tune later with your own images.</p>
+    <div class="ds-meta">
+      <span class="ds-tag">No training needed</span>
+      <span class="ds-tag">YOLOv8 weights</span>
+      <span class="ds-tag">Fastest to demo</span>
+    </div>
+  </div>
+
+  <div class="tip-box"><strong>Recommendation:</strong> Start with the HuggingFace pre-trained model for the demo, and use SKU-110K to show the client you can fine-tune on their own product images. This gives you a working demo in 1 day.</div>
+</div>
+
+<!-- STEP 2: SETUP -->
+<div class="panel" id="p1">
+  <p class="body-text">You need Python 3.10+, a GPU is ideal but not required for a prototype. A laptop CPU will work for demo images.</p>
+
+  <div class="section-title">Install dependencies</div>
+  <span class="label l-install">terminal</span>
+  <div class="code-block">pip install ultralytics opencv-python Pillow gradio torch torchvision</div>
+
+  <div class="section-title">Verify GPU (optional but faster)</div>
+  <span class="label l-code">python</span>
+  <div class="code-block">import torch
+print(torch.cuda.is_available())   # True = GPU ready
+print(torch.cuda.get_device_name(0))  # e.g. NVIDIA GeForce RTX 3060</div>
+
+  <div class="section-title">Project folder structure</div>
+  <span class="label l-note">structure</span>
+  <div class="code-block">retail_prototype/
+├── data/
+│   ├── images/
+│   │   ├── train/       ← training images
+│   │   └── val/         ← validation images
+│   └── labels/
+│       ├── train/       ← .txt label files (YOLO format)
+│       └── val/
+├── dataset.yaml         ← config file for training
+├── train.py             ← training script
+├── detect.py            ← run detection on new image
+└── app.py               ← Gradio demo UI</div>
+
+  <div class="section-title">dataset.yaml — tells YOLO where your data is</div>
+  <span class="label l-code">yaml</span>
+  <div class="code-block">path: ./data
+train: images/train
+val: images/val
+
+nc: 1             # number of classes (1 = just "product")
+names: ['product']  # class names</div>
+
+  <div class="info-box">For the prototype, use <strong>nc: 1</strong> with a single class "product". This detects all shelf items with a box. Later you expand to multiple classes (Pepsi, Lays, etc.) with more labeled data.</div>
+</div>
+
+<!-- STEP 3: TRAIN -->
+<div class="panel" id="p2">
+  <p class="body-text">We use YOLOv8 — it's the easiest to set up, trains fast, and produces good results on retail images out of the box.</p>
+
+  <div class="section-title">Option A — Fine-tune the pre-trained model (fastest)</div>
+  <span class="label l-code">train.py</span>
+  <div class="code-block">from ultralytics import YOLO
+
+# Load pre-trained YOLOv8 small model (downloads automatically ~22MB)
+model = YOLO('yolov8s.pt')
+
+# Train on your dataset
+results = model.train(
+    data='dataset.yaml',
+    epochs=30,          # increase to 100 for better accuracy
+    imgsz=640,          # image size
+    batch=16,           # reduce to 8 if running out of RAM
+    name='retail_v1',   # saved to runs/detect/retail_v1/
+    patience=10,        # stop early if no improvement
+    device=0            # use GPU; change to 'cpu' if no GPU
+)</div>
+
+  <div class="section-title">Option B — Use HuggingFace model directly (zero training)</div>
+  <span class="label l-code">python</span>
+  <div class="code-block">from ultralyticsplus import YOLO
+
+model = YOLO('foduucom/product-detection-in-shelf-yolov8')
+model.overrides['conf'] = 0.30    # confidence threshold
+model.overrides['iou']  = 0.45    # overlap threshold
+model.overrides['max_det'] = 300  # max detections per image</div>
+
+  <div class="section-title">What training output looks like</div>
+  <span class="label l-note">output</span>
+  <div class="code-block">Epoch  GPU_mem  box_loss  cls_loss  dfl_loss  Instances  Size
+1/30   2.1G     1.521     1.203     1.156      120       640
+5/30   2.1G     1.102     0.891     1.043      120       640
+30/30  2.1G     0.632     0.441     0.891      120       640
+
+Results saved to: runs/detect/retail_v1/
+Best model:       runs/detect/retail_v1/weights/best.pt   ← use this</div>
+
+  <div class="tip-box"><strong>Training time estimate:</strong> On CPU ~4–6 hrs for 30 epochs. On a basic GPU (RTX 3060) ~20 min. For the demo, even 10 epochs is enough to show bounding boxes to the client.</div>
+</div>
+
+<!-- STEP 4: DETECT -->
+<div class="panel" id="p3">
+  <p class="body-text">Once you have a trained model (or the pre-trained one), run detection on any shelf photo and get boxes + counts.</p>
+
+  <div class="section-title">Run detection on a single image</div>
+  <span class="label l-code">detect.py</span>
+  <div class="code-block">from ultralytics import YOLO
+import cv2
+
+# Load your trained model
+model = YOLO('runs/detect/retail_v1/weights/best.pt')
+
+# Run on an image
+results = model('shelf_photo.jpg', conf=0.3)
+
+# Draw boxes and save
+annotated = results[0].plot()   # draws boxes + labels
+cv2.imwrite('output_detected.jpg', annotated)
+
+# Count detected products
+boxes = results[0].boxes
+count = len(boxes)
+print(f"Products detected: {count}")
+
+# Print each box: class, confidence, x1 y1 x2 y2
+for box in boxes:
+    cls  = results[0].names[int(box.cls)]
+    conf = float(box.conf)
+    x1, y1, x2, y2 = box.xyxy[0].tolist()
+    print(f"  {cls} ({conf:.2f}) at [{int(x1)},{int(y1)},{int(x2)},{int(y2)}]")</div>
+
+  <div class="section-title">Sample output</div>
+  <span class="label l-run">output</span>
+  <div class="code-block">Products detected: 23
+  product (0.91) at [42, 110, 118, 198]
+  product (0.87) at [120, 108, 196, 197]
+  product (0.78) at [198, 112, 274, 200]
+  ...</div>
+
+  <div class="section-title">Batch process a folder of images</div>
+  <span class="label l-code">python</span>
+  <div class="code-block">import os, json
+results_all = {}
+
+for img_file in os.listdir('shelf_images/'):
+    results = model(f'shelf_images/{img_file}', conf=0.3)
+    results_all[img_file] = {
+        'product_count': len(results[0].boxes),
+        'avg_confidence': float(results[0].boxes.conf.mean())
+    }
+
+with open('detection_results.json', 'w') as f:
+    json.dump(results_all, f, indent=2)
+print("Done. Results saved to detection_results.json")</div>
+</div>
+
+<!-- STEP 5: DEMO UI -->
+<div class="panel" id="p4">
+  <p class="body-text">Gradio lets you build a shareable web UI in ~20 lines of code. The client can upload any shelf photo and see detections instantly — no technical knowledge needed.</p>
+
+  <div class="section-title">app.py — complete demo UI</div>
+  <span class="label l-code">app.py</span>
+  <div class="code-block">import gradio as gr
+from ultralytics import YOLO
+from PIL import Image
+import numpy as np, cv2
+
+model = YOLO('runs/detect/retail_v1/weights/best.pt')
+
+def detect(image, confidence):
+    img_array = np.array(image)
+    results = model(img_array, conf=confidence/100)
+
+    annotated = results[0].plot()
+    annotated_rgb = cv2.cvtColor(annotated, cv2.COLOR_BGR2RGB)
+
+    count  = len(results[0].boxes)
+    avg_cf = float(results[0].boxes.conf.mean()) if count else 0
+
+    summary = f"""
+### Detection Results
+- **Products found:** {count}
+- **Avg confidence:** {avg_cf:.1%}
+- **Model:** YOLOv8s fine-tuned on retail shelves
+    """
+    return Image.fromarray(annotated_rgb), summary
+
+demo = gr.Interface(
+    fn=detect,
+    inputs=[
+        gr.Image(type="pil", label="Upload shelf photo"),
+        gr.Slider(10, 90, value=30, label="Confidence threshold (%)")
+    ],
+    outputs=[
+        gr.Image(label="Detection output"),
+        gr.Markdown(label="Summary")
+    ],
+    title="Retail Shelf Detection — Prototype",
+    description="Upload a photo of a retail shelf. The model detects and counts products, drawing bounding boxes around each item.",
+    examples=[["sample1.jpg", 30], ["sample2.jpg", 40]]
+)
+
+demo.launch(share=True)  # share=True gives a public URL to send the client</div>
+
+  <div class="section-title">Run it</div>
+  <span class="label l-run">terminal</span>
+  <div class="code-block">python app.py
+
+# Output:
+# Running on local URL:  http://127.0.0.1:7860
+# Running on public URL: https://abc123.gradio.live  ← send this to client</div>
+
+  <div class="info-box">The public URL from <code>share=True</code> works for 72 hours — perfect for a client demo. No deployment needed.</div>
+</div>
+
+<!-- STEP 6: SHOW CLIENT -->
+<div class="panel" id="p5">
+  <p class="body-text">Here's what to say and show in the client meeting to make this prototype land well.</p>
+
+  <div class="section-title">What to demo (10-min flow)</div>
+  <div class="code-block" style="font-family: var(--font-sans); white-space: pre-wrap;">1. Open the Gradio URL on your laptop (or share screen)
+
+2. Upload a clean shelf photo first
+   → Show bounding boxes drawing around each product
+   → Show the product count number
+   → Point out: "this is what runs on every image your reps capture"
+
+3. Upload a harder photo (crowded shelf, bad angle)
+   → Lower confidence slider to show more detections
+   → Raise it to show fewer, higher-confidence ones
+   → Say: "confidence threshold is tunable — we balance precision vs recall"
+
+4. Show the JSON output
+   → "Every detection is a structured record — store ID, timestamp,
+      product count, confidence. This feeds directly into the dashboard"
+
+5. End slide: show the architecture diagram
+   → "Today we showed layer 1. The full build adds SKU-level
+      classification, POSM detection, and the reporting layer."</div>
+
+  <div class="section-title">What to say about accuracy</div>
+  <div class="tip-box">Don't over-promise. Say: "This prototype is trained on generic retail data. Once we get 200–300 labeled images from your actual outlets, accuracy improves significantly. The model is the same — only the training data changes."</div>
+
+  <div class="section-title">What to say about POSM</div>
+  <div class="code-block" style="font-family: var(--font-sans); white-space: pre-wrap;">"POSM detection — posters, danglers, CTUs — works the same way.
+We train a separate model with labeled images of your branded materials.
+We can have a POSM detection prototype ready in 2 weeks once you send
+us sample images of your current in-store materials."</div>
+
+  <button onclick="sendPrompt('Help me build the Gradio demo UI with a better dashboard showing compliance percentage')" style="margin-top: 8px; font-size: 13px;">Upgrade the demo UI with compliance dashboard ↗</button>
+</div>
+
+</div>
+
+<script>
+function show(i) {
+  document.querySelectorAll('.panel').forEach((p, j) => p.classList.toggle('active', i===j));
+  document.querySelectorAll('.step-pill').forEach((p, j) => p.classList.toggle('active', i===j));
+}
+</script>

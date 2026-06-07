@@ -1,0 +1,4 @@
+image,products,empty_slots,fill_rate,avg_confidence,class_breakdown,compliant,status
+shelf_3.jpg,14,0,100.0,76.9,{'product': 14},True,Compliant
+shelf_1.jpg,4,0,100.0,77.9,{'product': 4},True,Compliant
+shelf_2.jpg,31,0,100.0,77.8,{'product': 31},True,Compliant
