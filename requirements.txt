@@ -1,0 +1,6 @@
+ultralytics==8.0.43
+ultralyticsplus==0.0.28
+opencv-python-headless==4.9.0.80
+Pillow==10.3.0
+gradio==4.44.0
+numpy==1.26.4
